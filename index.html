@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALSIN VERIFY | Professional Asset Management</title>
+    
+    <link rel="icon" type="image/x-icon" href="https://imgs.search.brave.com/Dggsqa9gvVtZLj1OU7fp2vZihbQhjKrerHPS2SVs-YI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/cHJlbWl1bS12ZWN0/b3IvYWYtbG9nby1s/ZXR0ZXItZGVzaWdu/LXZlY3Rvcl81Nzkx/NzktMTM1OS5qcGc_/c2VtdD1haXNfaHli/cmlkJnc9NzQwJnE9/ODA">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --brand-primary: #38bdf8;
+            --brand-dark: #020617;
+            --card-bg: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #64748b;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--brand-dark);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--brand-primary);
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -1px;
+            color: var(--text-main);
+        }
+
+        .logo-text span {
+            color: var(--brand-primary);
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex: 0 1 400px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            color: var(--text-muted);
+        }
+
+        .search-box {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            border-radius: 10px;
+            color: white;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            padding: 160px 20px 60px;
+            text-align: center;
+        }
+
+        .badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--brand-primary);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: inline-block;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        /* --- CONTENT GRID --- */
+        .main-content {
+            max-width: 1300px;
+            margin: 0 auto 100px;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--brand-primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 200px;
+            background: #000;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dl-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            color: black;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .dl-button:hover {
+            background: var(--brand-primary);
+            color: white;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #010409;
+            border-top: 1px solid var(--glass-border);
+            padding: 40px 20px;
+            margin-top: auto;
+        }
+
+        .footer-wrap {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo-group">
+                <i class="https://imgs.search.brave.com/Dggsqa9gvVtZLj1OU7fp2vZihbQhjKrerHPS2SVs-YI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/cHJlbWl1bS12ZWN0/b3IvYWYtbG9nby1s/ZXR0ZXItZGVzaWdu/LXZlY3Rvcl81Nzkx/NzktMTM1OS5qcGc_/c2VtdD1haXNfaHli/cmlkJnc9NzQwJnE9/ODA"></i>
+                <div class="logo-text">ALSIN <span>VERIFY</span></div>
+            </a>
+            <div class="search-wrapper">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" id="assetSearch" class="search-box" placeholder="Search database...">
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="badge">Enterprise Asset Management</div>
+        <h1>Portal <span>Repository</span></h1>
+    </section>
+
+    <main class="main-content">
+        <div class="grid" id="mainGrid"></div>
+    </main>
+
+    <footer>
+        <div class="footer-wrap">
+            <div style="color: var(--text-muted); font-size: 0.9rem;">© 2026 ALSIN VERIFY System</div>
+            <div class="logo-text" style="font-size: 1rem;">ALSIN <span>VERIFY</span></div>
+        </div>
+    </footer>
+
+    <script>
+        const assetPath = "assets/image/ID/";
+        const grid = document.getElementById('mainGrid');
+        const search = document.getElementById('assetSearch');
+
+        const imageList = [
+            "CHAN PANHA.png", "CLEAN_ID_CARD (1).png", "CLEAN_ID_CARD (2).png", 
+            "CLEAN_ID_CARD (3).png", "CLEAN_ID_CARD (4).png", "CLEAN_ID_CARD (5).png", 
+            "CLEAN_ID_CARD.png", "Heng Dara.png", "Heng Panha.png", "HENG PANHA2.png",
+            "SOK MUNNY.png", "SOK MUNNY2.png", "ID_CARD_EXPORT.png"
+        ];
+        for(let i=1; i<=18; i++) imageList.push(`1 (${i}).png`);
+        for(let i=1; i<=21; i++) imageList.push(`ID_CARD_EXPORT (${i}).png`);
+
+        function buildGrid(query = "") {
+            grid.innerHTML = "";
+            const filtered = imageList.filter(name => name.toLowerCase().includes(query.toLowerCase()));
+            filtered.forEach(name => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="image-container">
+                        <img src="${assetPath}${name}" alt="Asset" loading="lazy">
+                    </div>
+                    <div style="margin-bottom:12px; font-weight:600; font-size:0.9rem;">${name}</div>
+                    <a href="${assetPath}${name}" download="${name}" class="dl-button">
+                        <i class="ph ph-download-simple"></i> DOWNLOAD
+                    </a>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        search.addEventListener('input', (e) => buildGrid(e.target.value));
+        buildGrid();
+    </script>
+</body>
+</html>
